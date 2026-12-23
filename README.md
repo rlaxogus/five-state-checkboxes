@@ -6,8 +6,8 @@ Click a task checkbox to move it to the next state.
 
 | Order | Markdown | State | Look |
 |---|---|---|---|
-| 1 | `- [ ]` | Open | Empty circle (your theme's style) |
-| 2 | `- [x]` | Done | Your theme's checkmark |
+| 1 | `- [ ]` | Open | Empty box in your theme's style |
+| 2 | `- [x]` | Done | Green, checkmark, crossed-out text |
 | 3 | `- [+]` | Pending | Blue, clock hands, italic text |
 | 4 | `- [=]` | Blocked | Amber, pause bars, bold text |
 | 5 | `- [-]` | Cancelled | Red, x mark, crossed-out text |

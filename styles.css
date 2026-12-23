@@ -86,3 +86,47 @@ li[data-task="="] > p > input[type="checkbox"]:checked::after {
   color: var(--blocked-text);
   font-weight: 600;
 }
+
+/* Center the mark on the box itself. Obsidian offsets it by a fixed -1px,
+   which drifts when zoom changes how thick the border is drawn. */
+input[type="checkbox"]:is([data-task="-"], [data-task="+"], [data-task="="]):checked::after {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  transform: translate(-50%, -50%);
+}
+
+/* Done tasks: always green, whatever the accent color is */
+body { --done-color: #9ece6a; }
+body.theme-light { --done-color: #2f7d4f; }
+
+input[type="checkbox"]:is([data-task="x"], [data-task="X"]):checked {
+  --checkbox-color: var(--done-color);
+  background-color: var(--done-color);
+  border-color: var(--done-color);
+}
+
+input[type="checkbox"]:is([data-task="x"], [data-task="X"]):checked::after {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  transform: translate(-50%, -50%);
+}
+
+/* Hover: each filled box gets a little lighter */
+input[type="checkbox"]:is([data-task="x"], [data-task="X"]):checked:hover {
+  background-color: color-mix(in srgb, var(--done-color) 80%, white);
+  border-color: color-mix(in srgb, var(--done-color) 80%, white);
+}
+input[type="checkbox"][data-task="+"]:checked:hover {
+  background-color: color-mix(in srgb, var(--pending-color) 80%, white);
+  border-color: color-mix(in srgb, var(--pending-color) 80%, white);
+}
+input[type="checkbox"][data-task="="]:checked:hover {
+  background-color: color-mix(in srgb, var(--blocked-color) 80%, white);
+  border-color: color-mix(in srgb, var(--blocked-color) 80%, white);
+}
+input[type="checkbox"][data-task="-"]:checked:hover {
+  background-color: color-mix(in srgb, #c4605d 80%, white);
+  border-color: color-mix(in srgb, #c4605d 80%, white);
+}
