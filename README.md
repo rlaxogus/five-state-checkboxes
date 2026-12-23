@@ -2,6 +2,8 @@
 
 Click a task checkbox to move it to the next state.
 
+![The five checkbox states](https://raw.githubusercontent.com/rlaxogus/five-state-checkboxes/main/images/preview.png)
+
 | Order | Markdown | State | Look |
 |---|---|---|---|
 | 1 | `- [ ]` | Open | Empty circle (your theme's style) |
