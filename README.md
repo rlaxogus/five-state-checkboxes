@@ -12,7 +12,17 @@ Click a task checkbox to move it to the next state.
 | 4 | `- [=]` | Blocked | Amber, pause bars, bold text |
 | 5 | `- [-]` | Cancelled | Red, x mark, fainter crossed-out text |
 
-After cancelled, the next click returns the task to open.
+After cancelled, the next click returns the task to open. This is the default order, which you can change.
+
+## Settings
+
+Under Settings, Five-state checkboxes:
+
+- **Turn states on or off.** Clicking skips a state that is off. Open is always on.
+- **Reorder states** with the up and down arrows.
+- **Restore defaults** turns everything back on in the original order.
+
+Turning a state off does not change your notes. Items already in that state keep their icon and style, and one click moves them on.
 
 Works in Live Preview and Reading view, on desktop and mobile.
 
