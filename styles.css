@@ -130,3 +130,10 @@ input[type="checkbox"][data-task="-"]:checked:hover {
   background-color: color-mix(in srgb, #c4605d 80%, white);
   border-color: color-mix(in srgb, #c4605d 80%, white);
 }
+
+/* Cancelled text: fainter than done, with a faint rose strikethrough */
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"],
+.markdown-rendered ul > li.task-list-item[data-task="-"] {
+  color: color-mix(in srgb, var(--checklist-done-color) 85%, var(--background-primary));
+  text-decoration-color: color-mix(in srgb, #c4605d 40%, currentColor);
+}

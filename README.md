@@ -10,7 +10,7 @@ Click a task checkbox to move it to the next state.
 | 2 | `- [x]` | Done | Green, checkmark, crossed-out text |
 | 3 | `- [+]` | Pending | Blue, clock hands, italic text |
 | 4 | `- [=]` | Blocked | Amber, pause bars, bold text |
-| 5 | `- [-]` | Cancelled | Red, x mark, crossed-out text |
+| 5 | `- [-]` | Cancelled | Red, x mark, fainter crossed-out text |
 
 After cancelled, the next click returns the task to open.
 
