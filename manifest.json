@@ -1,7 +1,7 @@
 {
   "id": "five-state-checkboxes",
   "name": "Five-state checkboxes",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.6.7",
   "description": "Cycle task checkboxes through open, done, pending, blocked and cancelled, each with its own icon and text style.",
   "author": "teburon",

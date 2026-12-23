@@ -1,0 +1,9 @@
+{
+  "name": "five-state-checkboxes",
+  "version": "1.0.2",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
