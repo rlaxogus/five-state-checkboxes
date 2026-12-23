@@ -1,0 +1,30 @@
+# Five-state checkboxes
+
+Click a task checkbox to move it to the next state.
+
+| Order | Markdown | State | Look |
+|---|---|---|---|
+| 1 | `- [ ]` | Open | Empty circle (your theme's style) |
+| 2 | `- [x]` | Done | Your theme's checkmark |
+| 3 | `- [+]` | Pending | Blue, clock hands, italic text |
+| 4 | `- [=]` | Blocked | Amber, pause bars, bold text |
+| 5 | `- [-]` | Cancelled | Red, x mark, crossed-out text |
+
+After cancelled, the next click returns the task to open.
+
+Works in Live Preview and Reading view, on desktop and mobile.
+
+## Notes
+
+- Clicking replaces Obsidian's own on/off toggle. A character outside the table goes back to open.
+- Other plugins or themes that restyle or handle checkboxes may conflict.
+- The plugin changes only the task character in the line you click.
+- No network access, no telemetry, and no access to files outside your vault.
+
+## Manual installation
+
+Copy `main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/five-state-checkboxes/`, then enable the plugin under Settings, Community plugins.
+
+## License
+
+MIT

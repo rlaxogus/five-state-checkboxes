@@ -1,0 +1,88 @@
+/* Cancelled tasks: "- [-]" is a task that was not done and no longer can be.
+   It keeps Obsidian's own checkbox size on every device and only swaps the
+   color and the mark (a white x instead of a checkmark). */
+
+input[type="checkbox"][data-task="-"]:checked,
+li[data-task="-"] > input[type="checkbox"]:checked,
+li[data-task="-"] > p > input[type="checkbox"]:checked {
+  --checkbox-color: #c4605d;
+  --checkbox-color-hover: #c4605d;
+  background-color: #c4605d;
+  border-color: #c4605d;
+}
+
+input[type="checkbox"][data-task="-"]:checked::after,
+li[data-task="-"] > input[type="checkbox"]:checked::after,
+li[data-task="-"] > p > input[type="checkbox"]:checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -5 22 22'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-mask-position: 0 0;
+  -webkit-mask-size: 100% 100%;
+}
+
+/* Cross out the text: Live Preview, then Reading view */
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="-"],
+.markdown-rendered ul > li.task-list-item[data-task="-"] {
+  text-decoration: line-through;
+  color: var(--checklist-done-color);
+}
+
+/* Pending tasks: "- [+]" is waiting on something.
+   Same size as Obsidian's own checkboxes: a blue circle with clock hands. */
+
+body { --pending-color: #4da3ff; --pending-mark: #1a1b26; --pending-text: #4da3ff; }
+body.theme-light { --pending-color: #3b82f6; --pending-text: #1d4ed8; }
+
+input[type="checkbox"][data-task="+"]:checked,
+li[data-task="+"] > input[type="checkbox"]:checked,
+li[data-task="+"] > p > input[type="checkbox"]:checked {
+  --checkbox-color: var(--pending-color);
+  --checkbox-color-hover: var(--pending-color);
+  --checkbox-marker-color: var(--pending-mark);
+  background-color: var(--pending-color);
+  border-color: var(--pending-color);
+}
+
+input[type="checkbox"][data-task="+"]:checked::after,
+li[data-task="+"] > input[type="checkbox"]:checked::after,
+li[data-task="+"] > p > input[type="checkbox"]:checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 28 28' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5.5V12h5'/%3E%3C/svg%3E");
+  -webkit-mask-position: 0 0;
+  -webkit-mask-size: 100% 100%;
+}
+
+/* Text: blue italic, in Live Preview and Reading view */
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="+"],
+.markdown-rendered ul > li.task-list-item[data-task="+"] {
+  color: var(--pending-text);
+  font-style: italic;
+}
+
+/* Blocked tasks: "- [=]" cannot move until something else is cleared.
+   An amber circle with pause bars, and bold amber text. */
+
+body { --blocked-color: #e0af68; --blocked-mark: #1a1b26; --blocked-text: #e0af68; }
+body.theme-light { --blocked-text: #8f5e00; }
+
+input[type="checkbox"][data-task="="]:checked,
+li[data-task="="] > input[type="checkbox"]:checked,
+li[data-task="="] > p > input[type="checkbox"]:checked {
+  --checkbox-color: var(--blocked-color);
+  --checkbox-color-hover: var(--blocked-color);
+  --checkbox-marker-color: var(--blocked-mark);
+  background-color: var(--blocked-color);
+  border-color: var(--blocked-color);
+}
+
+input[type="checkbox"][data-task="="]:checked::after,
+li[data-task="="] > input[type="checkbox"]:checked::after,
+li[data-task="="] > p > input[type="checkbox"]:checked::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 28 28' stroke='black' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M9 7v10M15 7v10'/%3E%3C/svg%3E");
+  -webkit-mask-position: 0 0;
+  -webkit-mask-size: 100% 100%;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="="],
+.markdown-rendered ul > li.task-list-item[data-task="="] {
+  color: var(--blocked-text);
+  font-weight: 600;
+}
